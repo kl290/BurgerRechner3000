@@ -1,0 +1,107 @@
+body,
+html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background-color: #ffffff;
+}
+
+.navigation {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 11vh;
+    padding: 20px 80px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    z-index: 23;
+}
+
+.navigation button {
+    font-size: 25px;
+}
+
+
+
+.menuContainer {
+    margin-top: 5vw;
+    margin-left: 5vw;
+    background-color: rgb(255, 255, 255);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    border: 1px solid rgb(233, 240, 240);
+    box-shadow: 0 0.5px 1px rgba(0, 0, 0, 0.1);
+    width: 13vw;
+
+}
+
+.auswahl-buttons {
+    border: 0.5px solid rgb(160, 160, 160);
+    display: flex;
+    align-items: center;
+    border: none;
+    cursor: pointer;
+    gap: 8px;
+    padding: 5px 10px;
+    font-size: 24px;
+    transition: transform 0.2s;
+    background: none;
+
+}
+
+
+.einzelnesElement {
+    padding-left: 60px;
+}
+
+
+.menuPunkt {
+    position: relative;
+    background-color: rgb(255, 255, 255) ;
+    width: 180px;
+    margin: 35px;
+    
+}
+
+.menuPunkte {
+    display: flex;
+    align-items: center;
+    border: 1px solid black;
+    margin: 0px;
+    cursor: pointer;
+}
+
+.mainPart {
+    display: flex;
+}
+
+.inhalteContainer {
+    display: flex;
+    align-items:center;
+}
+
+.produktAuswählen {
+    display:flex
+}
+
+.warenkorb {
+    position: absolute;
+    margin-left: 85vw;
+}
+
+.menu-warenkorb {
+    display: flex;
+    
+}
+
+.warenkorbAnzeige {
+    margin-top: 35px;
+    max-width: 160px;
+    overflow-wrap: break-word;
+    text-align: center;   
+}
+
+.BestellungAbschließen{
+    margin-top: 10px;
+}
