@@ -8,8 +8,15 @@ function BestellItem(props) {
 
     function bindAnzahlBestimmen(event) {
         let wert = parseInt(event.target.value)
-        if (wert < 1) wert = 1;   
-        if (wert > 20) wert = 20;  
+        if (wert < 1) {
+            wert = 1
+        }
+        if (isNaN(wert)) {
+            wert = 1
+        }
+        if (wert > 20) {
+            wert = 20
+        }
 
         setAnzahlBestimmen(wert)
     }
@@ -40,7 +47,7 @@ function BestellItem(props) {
                     onChange={bindAnzahlBestimmen}
                     value={anzahlBestimmen}
                     style={{ width: "30px", height: "15px" }}
-                   
+
                 />
 
                 <button onClick={handleAdd}>Add</button>

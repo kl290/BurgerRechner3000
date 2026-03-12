@@ -5,8 +5,9 @@ import BestellItem from './BestellItem'
 
 export const WarenkorbContext = createContext()
 
-const Inhalte = ({ kategorie }) => {
+const AktuelleInhalte = ({ kategorie }) => {
     const wk = useContext(WarenkorbContext);
+
 
     useEffect(() => {
         console.log(wk.warenkorb)
@@ -17,15 +18,15 @@ const Inhalte = ({ kategorie }) => {
             {Data
                 .filter(item => item.kategorie === kategorie)
                 .map(item => (
-                    <BestellItem 
-                    item={item} 
-                    key={item.id}
-                    add={wk.add}
-                    remove={wk.remove}
-                     />
+                    <BestellItem
+                        item={item}
+                        key={item.id}
+                        add={wk.add}
+                        remove={wk.remove}
+                    />
                 ))}
         </div>
     )
 }
 
-export default Inhalte
+export default AktuelleInhalte

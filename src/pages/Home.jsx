@@ -1,28 +1,29 @@
-import { useState } from 'react';
-import burgerImg from '../assets/Icon.BurgerRechner3000.png';
-import Menu from '../components/Menu';
-import Warenkorb from '../components/Warenkorb';
-import { WarenkorbContext } from '../components/AktuelleInhalte';
+import { useState } from 'react'
+import burgerImg from '../assets/Icon.BurgerRechner3000.png'
+import Menu from '../components/Menu'
+import Warenkorb from '../components/Warenkorb'
+import { WarenkorbContext } from '../components/AktuelleInhalte'
 
 
 const Home = () => {
   const [menuOpen, setMenuOpen] = useState(true);
   const [warenkorbOpen, setWarenkorbOpen] = useState(true);
 
-  const [warenkorb, setWarenkorb] = useState({});
+  const ausgangsWarenkorb = JSON.parse(localStorage.getItem("warenkorb")) || {}
+  const [warenkorb, setWarenkorb] = useState(ausgangsWarenkorb)
 
 
   function add(anzahl, name) {
     if (anzahl <= 0) return
     const newWarenkorb = { ...warenkorb }
     if (!warenkorb.hasOwnProperty(name)) {
-      console.log("1", warenkorb)
       newWarenkorb[name] = anzahl
     }
     else {
       newWarenkorb[name] = warenkorb[name] + anzahl
     }
     setWarenkorb(newWarenkorb)
+    localStorage.setItem("warenkorb", JSON.stringify(newWarenkorb))
 
 
   }
@@ -32,16 +33,19 @@ const Home = () => {
     const newWarenkorb = { ...warenkorb }
     const berechne = warenkorb[name] - anzahl
     if (warenkorb.hasOwnProperty(name)) {
-      if (berechne >= 0) {
+      if (berechne >= 1) {
         newWarenkorb[name] = berechne
+      } else {
+        delete newWarenkorb[name]
       }
     }
     setWarenkorb(newWarenkorb)
+    localStorage.setItem("warenkorb", JSON.stringify(newWarenkorb))
 
   }
 
 
-  return (
+  return ( 
     <WarenkorbContext.Provider value={{ warenkorb, add, remove }}>
       <div className="hintergrund">
 
@@ -59,8 +63,6 @@ const Home = () => {
         </div>
       </div>
     </WarenkorbContext.Provider>
-
-
   )
 
 }

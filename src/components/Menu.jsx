@@ -2,10 +2,10 @@ import Burger from '../assets/burger.png'
 import Beilagen from '../assets/beilagen.png'
 import Getränke from '../assets/getränke.png'
 import {useState} from 'react'
-import Inhalte from './AktuelleInhalte'
+import AktuelleInhalte from './AktuelleInhalte'
 
 const Menu = () => {
-    const [aktuelleInhalte, setAktuelleInhalte] = useState("")
+    const [aktuelleInhalte, setAktuelleInhalte] = useState("burger")
 
 
     return (
@@ -24,12 +24,12 @@ const Menu = () => {
                     Getränke</p>
             </div>
 
-            {aktuelleInhalte && <Inhalte kategorie={aktuelleInhalte}/>}
+            {aktuelleInhalte && <AktuelleInhalte kategorie={aktuelleInhalte}/>}
 
         </div>
         
 
     )
-};
+}
 
-export default Menu;
+export default Menu
