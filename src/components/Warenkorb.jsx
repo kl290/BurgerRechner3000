@@ -1,6 +1,6 @@
 import { useContext } from "react"
-import { useNavigate } from "react-router-dom"
 import { WarenkorbContext } from "./AktuelleInhalte"
+import { useNavigate } from "react-router-dom"
 
 const Warenkorb = () => {
     const { warenkorb, add, remove } = useContext(WarenkorbContext);
@@ -15,17 +15,26 @@ const Warenkorb = () => {
             {Object.entries(warenkorb)
                 .map(([name, anzahl]) => (
                     <div className="warenkorbArtikel" key={name}>
-                        {name}: {anzahl} &nbsp;
-                        <button onClick={() => add(1, name)}>+</button>
-                        <button onClick={() => remove(1, name)}>-</button>
-                    </div>
-                ))}
+                        <div>
+                            {name}: {anzahl} &nbsp; </div>
 
-            <div>
-                <button className="BestellungAbschließen" onClick={handleBestellung}>
-                    Bestellung Abschließen
+                        <div>
+                            <button onClick={() => add(1, name)}>+</button>
+                            <button onClick={() => remove(1, name)}>-</button>
+                        </div>
+                    </div>
+
+                ))}
+            <div className="BestellungAbschließenBox">
+                <button
+                    className="BestellungAbschließen"
+                    onClick={handleBestellung}
+                    style={{ width: "170px", height: "35px" }}>
+                    Zur Bestellübersicht
                 </button>
             </div>
+
+
         </div>
     )
 }

@@ -41,7 +41,6 @@ html {
     display: flex;
     align-items: center;
     border: none;
-    cursor: pointer;
     gap: 8px;
     padding: 5px 10px;
     font-size: 24px;
@@ -52,16 +51,19 @@ html {
 
 
 .einzelnesElement {
-    padding-left: 80px;
+    padding-left: 70px;
+    padding-top: 80px;
+
 }
 
 
 .menuPunkt {
     position: relative;
-    background-color: rgb(255, 255, 255) ;
+    background-color: rgb(255, 255, 255);
     width: 180px;
-    margin: 35px;
-    
+    margin-left: 35px;
+    margin-top: 95px;
+
 }
 
 .menuPunkte {
@@ -69,7 +71,10 @@ html {
     align-items: center;
     border: 1px solid black;
     margin: 0px;
-    cursor: pointer;
+    font-size: 20px;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    cursor: pointer; 
+    
 }
 
 .mainPart {
@@ -78,37 +83,195 @@ html {
 
 .inhalteContainer {
     display: flex;
-    align-items:center;
+    align-items: center;
 }
 
 .produktAuswählen {
-    display:flex
+    display: flex;
+    justify-content: center;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-size: 18px;
+    align-items: center;
+
 }
 
 .warenkorb {
     position: absolute;
     margin-left: 85vw;
-    margin-top: 25px;
     
+
 }
 
 .menu-warenkorb {
     display: flex;
-    
+
 }
 
 .warenkorbAnzeige {
-    margin-top: 35px;
-    max-width: 160px;
+    margin-top: 65px;
+    max-width: 170px;
     overflow-wrap: break-word;
-    text-align: center;
+   
     border-left: 2px solid black;
-    padding-left: 16px;   
+    padding-left: 35px;
+    margin-left: -20px;
 }
 
 .warenkorbArtikel {
+    display: flex;
+    justify-content: space-between;
     font-weight: 600;
     margin-top: 20px;
     margin-bottom: 30px;
     font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+.warenkorbArtikelOrder {
+    font-weight: 600;
+    margin-bottom: 10px;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+.warenkorbOrder {
+    font-size: 20px;
+}
+
+
+
+.warenkorbButtonOrder {
+    background-color: rgb(255, 255, 255);
+}
+
+.menu {
+    background-color: rgb(255, 255, 255);
+}
+
+.übersicht {
+    font-weight: 600;
+    font-size: 20px;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    margin-bottom: 30px;
+}
+
+.anzeigeProdukte {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 20px;
+    padding-left: 20px;
+
+}
+
+.BestellungAbschließen {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}
+
+.BestellungAbschließenBox {
+    display: flex;
+    justify-content: flex-end;
+    margin-right: 4%;
+    margin-top: 1%;
+
+}
+
+.Preis {
+    position: relative;
+    display: flex;
+    justify-content: flex-end;
+    margin-right: 6%;
+    margin-top: 3%;
+    font-weight: 600;
+    font-size: 20px;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+.festerContainer {
+  margin-top: 60px;
+  margin-left: 60px;
+  margin-right: 60px;
+  border: 2px solid #ccc;
+  padding: 10px;
+  
+}
+
+.OrderPreis {
+    display: flex;
+}
+
+.BestellungAbschließenBox2 {
+    display: flex;
+    justify-content: end;
+    padding-bottom: 50px;
+    padding-right: 60px;
+    
+}
+
+.BestellungAbschließen {
+    background-color: rgb(16, 185, 252);
+    border: 1px solid black;
+    font-size: 17px;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-weight: 600;
+    
+}
+
+.anzeigeProdukte {
+  display: flex;
+  justify-content: flex-start
+}
+
+.Moe {
+  display: flex;
+  width: 100%;
+   align-items: center;
+}
+
+.Moe > div {
+  flex: 1; 
+  text-align: left;
+  position: relative;
+  z-index: 999;
+  margin-left: 115px;
+}
+
+.Gesamtpreis{
+    margin-bottom: 20px;
+}
+
+.BurgerGeld{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-weight: 600;
+    margin-bottom: 30px;
+    margin-top: 0px;
+
+}
+
+.zurückZumMenü {
+    margin-right: 20px;
+    border: 1px solid black;
+    font-size: 17px;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+button {
+    cursor: pointer; 
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+.warenkorbPlusZahl {
+    display: flex;
+}
+
+
+.grünesKästchen {
+    font-size: 20px;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-weight: 600;
+
 }
