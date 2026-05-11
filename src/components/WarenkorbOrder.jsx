@@ -1,27 +1,32 @@
 import { useContext } from "react"
-import { useNavigate } from "react-router-dom"
 import { WarenkorbContext } from "./AktuelleInhalte"
+import { useNavigate } from "react-router-dom"
 import ProduktBild from "../components/ProduktBild"
-import ProduktPreis from "../components/ProduktPreis"
-import BerechnePreis from "./BerechnePreis"
+import { GlobalContext } from "../App"
 
 const WarenkorbOrder = () => {
-    const { warenkorb } = useContext(WarenkorbContext);
+    const { warenkorb, add, remove } = useContext(WarenkorbContext)
+    const { bestellung, id, setId } = useContext(GlobalContext)
     const navigate = useNavigate();
 
-    let anzahl = parseInt(localStorage.getItem("Anzahl Bestellungen")) || 0
-
-    function anzahlErhöhen() {
-        anzahl += 1
-        localStorage.setItem("Anzahl Bestellungen", anzahl)
-        return anzahl
-    }
+    const WarenkorbArray = Object.entries(warenkorb).map(([name, anzahl]) => ({ name, anzahl }))
 
 
     function handleSpeicherBestellung() {
-        anzahlErhöhen()
-        localStorage.setItem(`${anzahl} Bestellung`, JSON.stringify(warenkorb))
-        localStorage.removeItem("warenkorb");
+        fetch("http://localhost:3000/checkout", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                order_id: id,
+                items: WarenkorbArray
+            })
+        })
+            .then(response => response.json())
+            .then(data => {
+                console.log("Empfangsbestätigung: ", data.message)
+            })
+        localStorage.removeItem("warenkorb")
+        localStorage.removeItem("order_id")
         navigate("/")
     }
 
@@ -33,26 +38,25 @@ const WarenkorbOrder = () => {
     return (
         <div className="warenkorbAnzeigeOrder">
             <div className="festerContainer">
-                {Object.entries(warenkorb)
-                    .map(([name, anzahl]) => (
-                        <div className="warenkorbArtikelOrder" key={name}>
-                            <div className="anzeigeProdukte">
-                                <div className="Moe">
+                {bestellung?.items?.map(item => (
+                    <div className="warenkorbArtikelOrder" key={item.name}>
+                        <div className="anzeigeProdukte">
+                            <div className="Moe">
 
-                                    <div className="OrderBild" ><ProduktBild name={name} /></div>
-                                    <div className="OrderName">{name}</div>
-                                    <div className="OrderAnzahl"> {anzahl}</div>
-                                    <div className="OrderPreis"><ProduktPreis name={name} />€</div>
-                                </div>
-
+                                <div className="OrderBild" ><ProduktBild name={item.name} /></div>
+                                <div className="OrderName">{item.name}</div>
+                                <div className="OrderAnzahl"> {item.anzahl}</div>
+                                <div className="OrderPreis">{item.price}€</div>
                             </div>
 
                         </div>
-                    ))}
+
+                    </div>
+                ))}
 
             </div>
 
-            <div className="Preis"><BerechnePreis /></div>
+            <div className="Preis">{bestellung?.total_price.toFixed(2) ?? '0.00'}€</div>
             <div className="BestellungAbschließenBox2">
                 <button
                     className="zurückZumMenü"

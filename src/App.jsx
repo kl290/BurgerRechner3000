@@ -1,16 +1,37 @@
 import './App.css';
-import { BrowserRouter, Routes, Route } from "react-router-dom"; 
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Home from './pages/Home';
 import Order from './pages/Order';
+import LastOrders from './pages/LastOrders';
+import { createContext, useEffect, useState } from 'react';
+
+export const GlobalContext = createContext()
 
 function App() {
+
+    const [produkte, setProdukte] = useState([])
+    const [bestellung, setBestellung] = useState()
+    const [id, setId] = useState(null)
+
+    useEffect(() => {
+        fetch("http://localhost:3000/produkte")
+            .then(response => response.json())
+            .then(data => {
+                setProdukte(data)
+            })
+
+    }, [])
+
     return (
         <BrowserRouter>
             <div className="min-h-screen bg-white flex justify-center">
-                <Routes>
-                    <Route path="/" element={<Home />} />
-                    <Route path="/order" element={<Order />} />
-                </Routes>
+                <GlobalContext.Provider value={{ produkte, bestellung, id, setId, setBestellung }}>
+                    <Routes>
+                        <Route path="/" element={<Home />} />
+                        <Route path="/order" element={<Order />} />
+                        <Route path="/LastOrders" element={<LastOrders />} />
+                    </Routes>
+                </GlobalContext.Provider>
             </div>
         </BrowserRouter>
     );

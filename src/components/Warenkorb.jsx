@@ -1,14 +1,42 @@
+import { Button } from '@mui/material'
+import Snackbar from '@mui/material/Snackbar'
+import Alert from '@mui/material/Alert'
+import { useState } from "react"
 import { useContext } from "react"
 import { WarenkorbContext } from "./AktuelleInhalte"
 import { useNavigate } from "react-router-dom"
+import { GlobalContext } from "../App";
 
 const Warenkorb = () => {
-    const { warenkorb, add, remove } = useContext(WarenkorbContext);
-    const navigate = useNavigate();
+    const { warenkorb, add, remove, id } = useContext(WarenkorbContext);
+    const { bestellung, setBestellung } = useContext(GlobalContext)
+    const navigate = useNavigate()
+    const [openWarning, setOpenWarning] = useState(false)
+
 
     function handleBestellung() {
+        if (Object.keys(warenkorb).length === 0) {
+            setOpenWarning(true)
+            return
+
+        }
+
+        fetch("http://localhost:3000/bestellung", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                id: id,
+                items: warenkorb
+            })
+        })
+            .then(response => response.json())
+            .then(data => {
+                setBestellung(data)
+            })
+
         navigate("/order")
     }
+
 
     return (
         <div className="warenkorbAnzeige">
@@ -26,17 +54,31 @@ const Warenkorb = () => {
 
                 ))}
             <div className="BestellungAbschließenBox">
-                <button
+                <Button
                     className="BestellungAbschließen"
+                    variant="contained"
                     onClick={handleBestellung}
-                    style={{ width: "170px", height: "35px" }}>
+                    style={{ width: "170px", height: "35px", fontSize: "10px" }}>
                     Zur Bestellübersicht
-                </button>
+                </Button>
             </div>
 
-
+            <Snackbar
+                open={openWarning}
+                autoHideDuration={2200}
+                onClose={() => setOpenWarning(false)}
+                anchorOrigin={{ vertical: 'top', horizontal: 'right' }}
+            >
+                <Alert
+                    onClose={() => setOpenWarning(false)}
+                    severity="warning"
+                    variant="filled"
+                >
+                    Wähle zuerst ein Produkt aus
+                </Alert>
+            </Snackbar>
         </div>
     )
 }
 
-export default Warenkorb;
+export default Warenkorb

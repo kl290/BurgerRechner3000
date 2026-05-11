@@ -1,8 +1,7 @@
 import { useState } from "react"
-import ProduktPreis from './ProduktPreis'
 
 function BestellItem(props) {
-    
+
 
     const [anzahlBestimmen, setAnzahlBestimmen] = useState(1)
 
@@ -36,14 +35,14 @@ function BestellItem(props) {
 
     return (
         <div className="einzelnesElement">
-            <p>{item.bild && (
-                <img src={item.bild}
-                    alt={item.name} 
+            <p>
+                <img src={`/${item.name.toLowerCase().replace(" ", "")}.png`}
+                    alt={item.name}
                     style={{ height: '150px', width: 'auto', justifyContent: "center" }} />
-            )}
+
             </p>
 
-            <p className="BurgerGeld"><ProduktPreis name={item.name}/>€</p>
+            <p className="BurgerGeld">{item.price}€</p>
 
             <p className="produktAuswählen">{item.name} &nbsp;
                 <input type="number"
@@ -53,10 +52,10 @@ function BestellItem(props) {
 
                 />
 
-               
+
                 <button onClick={handleAdd}>+</button>
                 <button onClick={handleRemove}>-</button>
-               
+
             </p>
 
         </div>

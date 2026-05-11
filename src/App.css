@@ -51,18 +51,19 @@ html {
 
 
 .einzelnesElement {
-    padding-left: 70px;
+    padding-left: 50px;
     padding-top: 80px;
+    height: 280px;
 
 }
 
 
 .menuPunkt {
-    position: relative;
     background-color: rgb(255, 255, 255);
     width: 180px;
     margin-left: 35px;
     margin-top: 95px;
+
 
 }
 
@@ -73,8 +74,8 @@ html {
     margin: 0px;
     font-size: 20px;
     font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-    cursor: pointer; 
-    
+    cursor: pointer;
+
 }
 
 .mainPart {
@@ -83,7 +84,12 @@ html {
 
 .inhalteContainer {
     display: flex;
-    align-items: center;
+    width: 1020px;
+    height: 720px;
+    position: absolute;
+    margin-left: 220px;
+    flex-wrap: wrap;
+    margin-top: 0px
 }
 
 .produktAuswählen {
@@ -98,7 +104,7 @@ html {
 .warenkorb {
     position: absolute;
     margin-left: 85vw;
-    
+
 
 }
 
@@ -111,7 +117,7 @@ html {
     margin-top: 65px;
     max-width: 170px;
     overflow-wrap: break-word;
-   
+
     border-left: 2px solid black;
     padding-left: 35px;
     margin-left: -20px;
@@ -189,12 +195,12 @@ html {
 }
 
 .festerContainer {
-  margin-top: 60px;
-  margin-left: 60px;
-  margin-right: 60px;
-  border: 2px solid #ccc;
-  padding: 10px;
-  
+    margin-top: 60px;
+    margin-left: 60px;
+    margin-right: 60px;
+    border: 2px solid #ccc;
+    padding: 10px;
+
 }
 
 .OrderPreis {
@@ -206,7 +212,7 @@ html {
     justify-content: end;
     padding-bottom: 50px;
     padding-right: 60px;
-    
+
 }
 
 .BestellungAbschließen {
@@ -215,33 +221,33 @@ html {
     font-size: 17px;
     font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
     font-weight: 600;
-    
+
 }
 
 .anzeigeProdukte {
-  display: flex;
-  justify-content: flex-start
+    display: flex;
+    justify-content: flex-start
 }
 
 .Moe {
-  display: flex;
-  width: 100%;
-   align-items: center;
+    display: flex;
+    width: 100%;
+    align-items: center;
 }
 
-.Moe > div {
-  flex: 1; 
-  text-align: left;
-  position: relative;
-  z-index: 999;
-  margin-left: 115px;
+.Moe>div {
+    flex: 1;
+    text-align: left;
+    position: relative;
+    z-index: 999;
+    margin-left: 115px;
 }
 
-.Gesamtpreis{
+.Gesamtpreis {
     margin-bottom: 20px;
 }
 
-.BurgerGeld{
+.BurgerGeld {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -261,9 +267,10 @@ html {
 }
 
 button {
-    cursor: pointer; 
+    cursor: pointer;
     font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
 }
+
 .warenkorbPlusZahl {
     display: flex;
 }
@@ -274,4 +281,52 @@ button {
     font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
     font-weight: 600;
 
+}
+
+
+.letztenBestellungen {
+    display: flex;
+    height: 40px;
+    align-items: center
+}
+
+
+
+.angezeigte {
+    margin-top: 20px;
+}
+
+
+.buttonZurückZumMenü {
+    display: flex;
+    height: 40px;
+    align-items: center;
+    position: absolute;
+
+}
+
+.ganzenBestellungen {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.Mui-Knöpfe {
+    margin-top: 150px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+}
+
+.LetztenBestellungButton {
+    margin-left: 35px;
+    margin-top: 80px;
+}
+
+.verbunden{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 47px;
 }

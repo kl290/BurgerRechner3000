@@ -1,22 +1,18 @@
 import { useEffect, useContext, createContext } from 'react';
-import Data from '../data/data'
 import BestellItem from './BestellItem'
+import { GlobalContext } from '../App';
 
 
 export const WarenkorbContext = createContext()
 
 const AktuelleInhalte = ({ kategorie }) => {
     const wk = useContext(WarenkorbContext);
-
-
-    useEffect(() => {
-        console.log(wk.warenkorb)
-    }, [wk.warenkorb])
+    const {produkte} = useContext(GlobalContext)
 
     return (
         <div className="inhalteContainer">
-            {Data
-                .filter(item => item.kategorie === kategorie)
+            {produkte
+                .filter(item => item.category === kategorie)
                 .map(item => (
                     <BestellItem
                         item={item}
