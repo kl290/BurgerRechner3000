@@ -15,7 +15,7 @@ const LastOrders = () => {
         fetch("http://localhost:3000/letztenBestellungen", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ wert: numberBestimmen }),
+            body: JSON.stringify({ anzahl: numberBestimmen }),
         })
             .then((response) => response.json())
             .then((data) => setBestellungen(data.message))
@@ -27,7 +27,7 @@ const LastOrders = () => {
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ wert: "alle" }),
         })
-            .then((response) => console.log(response))
+            .then((response) => response.json())
             .then((data) => {
                 setBestellungen(data.message)
             })
@@ -75,15 +75,20 @@ const LastOrders = () => {
                 />
             </div>
 
+            <div className='Bestellungen'>
+                {bestellungen.map((b) => (
+                    <div key={b.id}>
+                        <div>ID: {b.id}</div>
+                        <div>Preis: {b.total_price}€</div>
+                        <div>Status: {b.status}</div>
+                        <div>Datum: {b.ordered_at}</div>
+                        <hr />
+                    </div>
+                ))}
+            </div>
+
             <div className="ganzenBestellungen">
                 <div className="einzelneBestellung">
-                    {bestellungen.map((bestellung, index) => (
-                        <div key={index} className="angezeigte">
-                            Item: {bestellung.bestellItem ? JSON.stringify(bestellung.bestellItem) : "Kein Artikel"},
-                            Gesamtpreis: {bestellung.gesamtPreis}€,
-                            Bestellzeit: {bestellung.timestamp}
-                        </div>
-                    ))}
                     <div className="Mui-Knöpfe" style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
 
                         <div className='verbunden'>
@@ -104,6 +109,8 @@ const LastOrders = () => {
                                     height: '50px',
                                     boxSizing: 'border-box',
                                     padding: '0',
+                                    background: "linear-gradient(to right, rgba(246, 125, 23, 1), rgba(219, 36, 12, 1))",
+                                    border: "none",
                                 }}
                             >
                                 Anzahl Bestellungen anzeigen
@@ -117,6 +124,8 @@ const LastOrders = () => {
                                 height: '50px',
                                 boxSizing: 'border-box',
                                 padding: '0',
+                                background: "linear-gradient(to right, rgba(246, 125, 23, 1), rgba(219, 36, 12, 1))",
+                                border: "none",
                             }}
                         >
                             Alle anzeigen
@@ -130,6 +139,8 @@ const LastOrders = () => {
                                 height: '50px',
                                 boxSizing: 'border-box',
                                 padding: '0',
+                                background: "linear-gradient(to right, rgba(246, 125, 23, 1), rgba(219, 36, 12, 1))",
+                                border: "none",
                             }}
                         >
                             Zurück zum Menü

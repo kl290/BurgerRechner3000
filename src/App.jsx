@@ -9,9 +9,15 @@ export const GlobalContext = createContext()
 
 function App() {
 
+    const [warenkorb, setWarenkorb] = useState(() =>
+        JSON.parse(localStorage.getItem("warenkorb")) || {})
     const [produkte, setProdukte] = useState([])
     const [bestellung, setBestellung] = useState()
     const [id, setId] = useState(null)
+
+    useEffect(() => {
+        localStorage.setItem("warenkorb", JSON.stringify(warenkorb))
+    }, [warenkorb])
 
     useEffect(() => {
         fetch("http://localhost:3000/produkte")
@@ -25,7 +31,10 @@ function App() {
     return (
         <BrowserRouter>
             <div className="min-h-screen bg-white flex justify-center">
-                <GlobalContext.Provider value={{ produkte, bestellung, id, setId, setBestellung }}>
+                <GlobalContext.Provider value={{
+                    produkte, bestellung, id, setId, setBestellung, warenkorb,
+                    setWarenkorb
+                }}>
                     <Routes>
                         <Route path="/" element={<Home />} />
                         <Route path="/order" element={<Order />} />

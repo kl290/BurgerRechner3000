@@ -9,55 +9,18 @@ import { GlobalContext } from "../App"
 
 const Order = () => {
     const [warenkorbOpen, setWarenkorbOpen] = useState(true);
-    const { id } = useContext(GlobalContext)
     const ausgangsWarenkorb = JSON.parse(localStorage.getItem("warenkorb")) || {}
     const [warenkorb, setWarenkorb] = useState(ausgangsWarenkorb)
     const navigate = useNavigate();
 
-
-    function add(anzahl, name) {
-        if (anzahl <= 0) return
-        const newWarenkorb = { ...warenkorb }
-        if (!warenkorb.hasOwnProperty(name)) {
-            newWarenkorb[name] = anzahl
-        }
-        else {
-            newWarenkorb[name] = warenkorb[name] + anzahl
-        }
-        setWarenkorb(newWarenkorb)
-        localStorage.setItem("warenkorb", JSON.stringify(newWarenkorb))
-    }
-
-    function handleMenuClick() {
-        navigate('/')
-    }
-
-    function remove(anzahl, name) {
-        if (anzahl <= 0) return
-        const newWarenkorb = { ...warenkorb }
-        const berechne = warenkorb[name] - anzahl
-        if (warenkorb.hasOwnProperty(name)) {
-            if (berechne >= 1) {
-                newWarenkorb[name] = berechne
-            } else {
-                delete newWarenkorb[name]
-            }
-        }
-        setWarenkorb(newWarenkorb)
-        localStorage.setItem("warenkorb", JSON.stringify(newWarenkorb))
-
-    }
-
-
     return (
-        <WarenkorbContext.Provider value={{ warenkorb, setWarenkorb, add, remove, id }}>
+        <WarenkorbContext.Provider value={{ warenkorb, setWarenkorb }}>
             <div className="hintergrund">
 
                 <div className="navigation">
 
 
                     <img
-                        onClick={handleMenuClick}
                         src={MenuImg}
                         alt="Menu"
                         style={{ height: '85%', width: 'auto', paddingTop: '15px', border: 'none', padding: '0px' }} />
@@ -69,7 +32,6 @@ const Order = () => {
 
 
                     <img
-                        onClick={() => setWarenkorbOpen(!warenkorbOpen)}
                         src={iconWarenkorb}
                         alt="warenkorb"
                         style={{ height: '85%', width: 'auto', paddingTop: '15px', border: 'none', padding: '0px' }} />

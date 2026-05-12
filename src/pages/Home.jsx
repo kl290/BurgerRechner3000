@@ -10,30 +10,34 @@ import { nanoid } from "nanoid"
 import { Button } from '@mui/material'
 import { GlobalContext } from "../App"
 import { useContext } from "react"
+import Snackbar from '@mui/material/Snackbar'
+import Alert from '@mui/material/Alert'
 
 
 
 const Home = () => {
   const { id, setId } = useContext(GlobalContext)
   const [warenkorbOpen, setWarenkorbOpen] = useState(false)
- 
+  const [openWarning, setOpenWarning] = useState(false)
+
 
   const ausgangsWarenkorb = JSON.parse(localStorage.getItem("warenkorb")) || {}
   const [warenkorb, setWarenkorb] = useState(ausgangsWarenkorb)
   const navigate = useNavigate();
 
-  async function add(anzahl, name) {
+  function check_warenkorb() {
+    if (Object.keys(warenkorb).length === 0) {
+      setOpenWarning(true)
+      return
+
+    }
+    setWarenkorbOpen(true)
+  }
+
+  function add(anzahl, name) {
     if (anzahl <= 0) return
 
-    let currentId = id
-
-    if (Object.keys(warenkorb).length === 0 && currentId == null) {
-      currentId = await hole_nanoid()
-      setId(currentId)
-    }
-
     const newWarenkorb = { ...warenkorb }
-
     if (!warenkorb.hasOwnProperty(name)) {
       newWarenkorb[name] = anzahl
     }
@@ -56,8 +60,14 @@ const Home = () => {
         delete newWarenkorb[name]
       }
     }
+
     setWarenkorb(newWarenkorb)
     localStorage.setItem("warenkorb", JSON.stringify(newWarenkorb))
+
+    if (Object.keys(newWarenkorb).length === 0) {
+      setWarenkorbOpen(false)
+      return
+    }
 
   }
 
@@ -69,18 +79,6 @@ const Home = () => {
   const handleBestellungClick = () => {
     navigate("/LastOrders")
   }
-
-  async function hole_nanoid() {
-    const response = await fetch("http://localhost:3000/id")
-    const data = await response.json()
-
-    setId(data)
-
-    return data
-  }
-
-
-
 
 
   return (
@@ -106,13 +104,12 @@ const Home = () => {
             className='warenkorbPlusZahl'
             style={{ height: '85%', width: 'auto', paddingTop: '15px', border: 'none', padding: '0px', cursor: 'pointer' }}>
             <img
-              onClick={() => setWarenkorbOpen(!warenkorbOpen)}
+              onClick={check_warenkorb}
               src={iconWarenkorb}
               alt="warenkorb"
               style={{ height: '100%', width: 'auto', paddingTop: '15px', border: 'none', padding: '0px', cursor: 'pointer' }} />
 
             <div className="grünesKästchen">{gesamtAnzahl}</div>
-            <div>{id}</div>
           </div>
 
         </div>
@@ -129,11 +126,30 @@ const Home = () => {
             onClick={handleBestellungClick}
             className="letztenBestellungen"
             variant="contained"
-            style={{ fontSize: "11px", fontWeight: "bold" }}>
+            style={{
+              fontSize: "11px",
+              fontWeight: "bold",
+              background: "linear-gradient(to right, rgba(246, 125, 23, 1), rgba(219, 36, 12, 1))",
+              border: "none",
+            }}>
 
             Letzten Bestellungen
           </Button>
         </div>
+        <Snackbar
+          open={openWarning}
+          autoHideDuration={2200}
+          onClose={() => setOpenWarning(false)}
+          anchorOrigin={{ vertical: 'top', horizontal: 'right' }}
+        >
+          <Alert
+            onClose={() => setOpenWarning(false)}
+            severity="warning"
+            variant="filled"
+          >
+            Wähle zuerst ein Produkt aus
+          </Alert>
+        </Snackbar>
       </div>
     </WarenkorbContext.Provider>
   )

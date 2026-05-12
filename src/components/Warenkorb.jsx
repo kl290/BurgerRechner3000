@@ -8,31 +8,29 @@ import { useNavigate } from "react-router-dom"
 import { GlobalContext } from "../App";
 
 const Warenkorb = () => {
-    const { warenkorb, add, remove, id } = useContext(WarenkorbContext);
+    const { warenkorb, add, remove, id, setId } = useContext(WarenkorbContext);
     const { bestellung, setBestellung } = useContext(GlobalContext)
     const navigate = useNavigate()
-    const [openWarning, setOpenWarning] = useState(false)
 
 
-    function handleBestellung() {
-        if (Object.keys(warenkorb).length === 0) {
-            setOpenWarning(true)
-            return
+    async function handleBestellung() {
 
-        }
+        const response = await fetch("http://localhost:3000/id")
+        const data = await response.json()
+        const newId = data
+        setId(newId)
 
-        fetch("http://localhost:3000/bestellung", {
+        const orderResponse = await fetch("http://localhost:3000/bestellung", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
-                id: id,
+                id: newId,
                 items: warenkorb
             })
         })
-            .then(response => response.json())
-            .then(data => {
-                setBestellung(data)
-            })
+
+        const orderData = await orderResponse.json()
+        setBestellung(orderData)
 
         navigate("/order")
     }
@@ -58,25 +56,16 @@ const Warenkorb = () => {
                     className="BestellungAbschließen"
                     variant="contained"
                     onClick={handleBestellung}
-                    style={{ width: "170px", height: "35px", fontSize: "10px" }}>
+                    style={{
+                        width: "170px",
+                        height: "35px",
+                        fontSize: "10px",
+                        background: "linear-gradient(to right, rgba(246, 125, 23, 1), rgba(219, 36, 12, 1))",
+                        border: "none",
+                    }}>
                     Zur Bestellübersicht
                 </Button>
             </div>
-
-            <Snackbar
-                open={openWarning}
-                autoHideDuration={2200}
-                onClose={() => setOpenWarning(false)}
-                anchorOrigin={{ vertical: 'top', horizontal: 'right' }}
-            >
-                <Alert
-                    onClose={() => setOpenWarning(false)}
-                    severity="warning"
-                    variant="filled"
-                >
-                    Wähle zuerst ein Produkt aus
-                </Alert>
-            </Snackbar>
         </div>
     )
 }
