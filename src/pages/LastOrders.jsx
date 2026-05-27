@@ -4,6 +4,12 @@ import MenuImg from '../assets/menu.png';
 import { useNavigate } from "react-router-dom";
 import { Button, TextField } from '@mui/material';
 import { useState } from 'react';
+import Accordion from '@mui/material/Accordion';
+import AccordionSummary from '@mui/material/AccordionSummary';
+import AccordionDetails from '@mui/material/AccordionDetails';
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+
+
 
 const LastOrders = () => {
 
@@ -77,75 +83,93 @@ const LastOrders = () => {
 
             <div className='Bestellungen'>
                 {bestellungen.map((b) => (
-                    <div key={b.id}>
-                        <div>ID: {b.id}</div>
-                        <div>Preis: {b.total_price}€</div>
-                        <div>Status: {b.status}</div>
-                        <div>Datum: {b.ordered_at}</div>
-                        <hr />
-                    </div>
+                    <Accordion key={b.id}>
+                        <AccordionSummary style={{ fontWeight: '600', fontSize: '15px', marginTop: '5px', alignItems: 'center', display: 'flex' }} expandIcon={<ExpandMoreIcon />}>
+                            Datum: {new Date(b.ordered_at).toLocaleString("de-DE", {
+                                timeZone: "Europe/Berlin",
+                                day: "2-digit",
+                                month: "2-digit",
+                                year: "numeric",
+                                hour: "2-digit",
+                                minute: "2-digit"
+                            })}
+                        </AccordionSummary>
+
+                        <AccordionDetails>
+                            <div>Gesamtpreis: {b.total_price}€</div>
+                            <div style={{ display: 'flex', fontFamily: "'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif" }}>
+                                Warenkorb:&nbsp;
+                                {b.products.map((item, index) => (
+                                    <div style={{ fontFamily: "'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif" }} key={index}>
+                                        {item.name} x {item.quantity}, &nbsp;
+                                    </div>
+                                ))}
+                            </div>
+                        </AccordionDetails>
+
+                    </Accordion>
                 ))}
             </div>
 
             <div className="ganzenBestellungen">
-                <div className="einzelneBestellung">
-                    <div className="Mui-Knöpfe" style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
+                <div className="Mui-Knöpfe" style={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    gap: "20px"
+                }}
+                >
 
-                        <div className='verbunden'>
-                            <TextField
-                                id="standard-basic"
-                                variant="standard"
-                                type="number"
-                                value={numberBestimmen}
-                                onChange={bindNumberBestimmen}
-                                style={{ width: '50px' }}
-                            />
-
-                            <Button
-                                variant="contained"
-                                onClick={fetchBestellungen}
-                                style={{
-                                    width: '250px',
-                                    height: '50px',
-                                    boxSizing: 'border-box',
-                                    padding: '0',
-                                    background: "linear-gradient(to right, rgba(246, 125, 23, 1), rgba(219, 36, 12, 1))",
-                                    border: "none",
-                                }}
-                            >
-                                Anzahl Bestellungen anzeigen
-                            </Button> </div>
+                    <div className='verbunden'>
+                        <TextField
+                            id="standard-basic"
+                            variant="standard"
+                            type="number"
+                            value={numberBestimmen}
+                            onChange={bindNumberBestimmen}
+                            style={{ width: '50px' }}
+                        />
 
                         <Button
                             variant="contained"
-                            onClick={fetchAlleBestellungen}
+                            onClick={fetchBestellungen}
                             style={{
-                                width: '250px',
+                                width: '290px',
                                 height: '50px',
-                                boxSizing: 'border-box',
-                                padding: '0',
                                 background: "linear-gradient(to right, rgba(246, 125, 23, 1), rgba(219, 36, 12, 1))",
                                 border: "none",
                             }}
                         >
-                            Alle anzeigen
-                        </Button>
+                            Anzahl Bestellungen anzeigen
+                        </Button> </div>
 
-                        <Button
-                            variant="contained"
-                            onClick={handleClick}
-                            style={{
-                                width: '250px',
-                                height: '50px',
-                                boxSizing: 'border-box',
-                                padding: '0',
-                                background: "linear-gradient(to right, rgba(246, 125, 23, 1), rgba(219, 36, 12, 1))",
-                                border: "none",
-                            }}
-                        >
-                            Zurück zum Menü
-                        </Button>
-                    </div>
+                    <Button
+                        variant="contained"
+                        onClick={fetchAlleBestellungen}
+                        style={{
+                            width: '250px',
+                            height: '50px',
+                            background: "linear-gradient(to right, rgba(246, 125, 23, 1), rgba(219, 36, 12, 1))",
+                            border: "none",
+                        }}
+                    >
+                        Alle anzeigen
+                    </Button>
+
+                    <Button
+                        variant="contained"
+                        onClick={handleClick}
+                        style={{
+                            width: '250px',
+                            height: '50px',
+                            boxSizing: 'border-box',
+                            padding: '0',
+                            background: "linear-gradient(to right, rgba(246, 125, 23, 1), rgba(219, 36, 12, 1))",
+                            border: "none",
+                        }}
+                    >
+                        Zurück zum Menü
+                    </Button>
                 </div>
             </div>
         </div>

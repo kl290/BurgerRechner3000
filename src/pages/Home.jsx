@@ -7,11 +7,13 @@ import { useNavigate } from "react-router-dom"
 import iconWarenkorb from '../assets/warenkorb1.png'
 import MenuImg from '../assets/menu.png'
 import { nanoid } from "nanoid"
+import AktuelleInhalte from '../components/AktuelleInhalte'
 import { Button } from '@mui/material'
 import { GlobalContext } from "../App"
 import { useContext } from "react"
 import Snackbar from '@mui/material/Snackbar'
 import Alert from '@mui/material/Alert'
+import Drawer from '@mui/material/Drawer';
 
 
 
@@ -19,6 +21,7 @@ const Home = () => {
   const { id, setId } = useContext(GlobalContext)
   const [warenkorbOpen, setWarenkorbOpen] = useState(false)
   const [openWarning, setOpenWarning] = useState(false)
+  const [aktuelleInhalte, setAktuelleInhalte] = useState("burger")
 
 
   const ausgangsWarenkorb = JSON.parse(localStorage.getItem("warenkorb")) || {}
@@ -27,11 +30,12 @@ const Home = () => {
 
   function check_warenkorb() {
     if (Object.keys(warenkorb).length === 0) {
-      setOpenWarning(true)
-      return
-
+      setOpenWarning(true);
+      setWarenkorbOpen(false);
+      return;
     }
-    setWarenkorbOpen(true)
+
+    setWarenkorbOpen(previous => !previous);
   }
 
   function add(anzahl, name) {
@@ -68,7 +72,6 @@ const Home = () => {
       setWarenkorbOpen(false)
       return
     }
-
   }
 
   let gesamtAnzahl = 0
@@ -76,84 +79,66 @@ const Home = () => {
     gesamtAnzahl += anzahl
   }
 
-  const handleBestellungClick = () => {
-    navigate("/LastOrders")
-  }
+
 
 
   return (
-    <WarenkorbContext.Provider value={{ warenkorb, setWarenkorbOpen, add, remove, id, setId }}>
-      <div className="hintergrund">
+    <WarenkorbContext.Provider value={{ warenkorb, setWarenkorbOpen, add, remove, id, setId, aktuelleInhalte, setAktuelleInhalte }}>
+      <div className="navigation">
+        <img
+          src={MenuImg}
+          alt="Menu"
+          style={{ height: '85%', width: 'auto', paddingTop: '15px', border: 'none', padding: '0px', cursor: 'pointer' }} />
 
-        <div className="navigation">
+        <img
+          src={burgerImg}
+          alt="Burger"
+          style={{ height: '190%', width: 'auto', paddingTop: '15px' }} />
 
-
+        <div
+          className='warenkorbPlusZahl'
+          style={{ height: '85%', width: 'auto', paddingTop: '15px', border: 'none', padding: '0px', cursor: 'pointer' }}>
           <img
-            src={MenuImg}
-            alt="Menu"
-            style={{ height: '85%', width: 'auto', paddingTop: '15px', border: 'none', padding: '0px', cursor: 'pointer' }} />
+            onClick={check_warenkorb}
+            src={iconWarenkorb}
+            alt="warenkorb"
+            style={{ height: '100%', width: 'auto', paddingTop: '15px', border: 'none', padding: '0px', cursor: 'pointer' }} />
 
-
-
-          <img
-            src={burgerImg}
-            alt="Burger"
-            style={{ height: '190%', width: 'auto', paddingTop: '15px' }} />
-
-          <div
-            className='warenkorbPlusZahl'
-            style={{ height: '85%', width: 'auto', paddingTop: '15px', border: 'none', padding: '0px', cursor: 'pointer' }}>
-            <img
-              onClick={check_warenkorb}
-              src={iconWarenkorb}
-              alt="warenkorb"
-              style={{ height: '100%', width: 'auto', paddingTop: '15px', border: 'none', padding: '0px', cursor: 'pointer' }} />
-
-            <div className="grünesKästchen">{gesamtAnzahl}</div>
-          </div>
-
+          <div className="grünesKästchen">{gesamtAnzahl}</div>
         </div>
 
-        <div className="menu-warenkorb">
-          {<Menu />}
-          <div className="warenkorb">
-            {warenkorbOpen && <Warenkorb />}
-          </div>
-        </div>
-
-        <div className='LetztenBestellungButton'>
-          <Button
-            onClick={handleBestellungClick}
-            className="letztenBestellungen"
-            variant="contained"
-            style={{
-              fontSize: "11px",
-              fontWeight: "bold",
-              background: "linear-gradient(to right, rgba(246, 125, 23, 1), rgba(219, 36, 12, 1))",
-              border: "none",
-            }}>
-
-            Letzten Bestellungen
-          </Button>
-        </div>
-        <Snackbar
-          open={openWarning}
-          autoHideDuration={2200}
-          onClose={() => setOpenWarning(false)}
-          anchorOrigin={{ vertical: 'top', horizontal: 'right' }}
-        >
-          <Alert
-            onClose={() => setOpenWarning(false)}
-            severity="warning"
-            variant="filled"
-          >
-            Wähle zuerst ein Produkt aus
-          </Alert>
-        </Snackbar>
       </div>
+
+      <div className="menu-warenkorb">
+        <div >{<Menu />}</div>
+        <div >{aktuelleInhalte && <AktuelleInhalte kategorie={aktuelleInhalte} />}</div>
+        <Drawer
+        style={{marginLeft: '90px'}}
+          anchor="right"
+          open={warenkorbOpen}
+          onClose={() => setWarenkorbOpen(false)}
+        >
+          <Warenkorb />
+        </Drawer>
+      </div>
+
+
+      <Snackbar
+        open={openWarning}
+        autoHideDuration={2200}
+        onClose={() => setOpenWarning(false)}
+        anchorOrigin={{ vertical: 'top', horizontal: 'right' }}
+      >
+        <Alert
+          onClose={() => setOpenWarning(false)}
+          severity="warning"
+          variant="filled"
+        >
+          Wähle zuerst ein Produkt aus
+        </Alert>
+      </Snackbar>
     </WarenkorbContext.Provider>
   )
-
 }
 
 

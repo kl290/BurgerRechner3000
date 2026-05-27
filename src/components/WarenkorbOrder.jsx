@@ -85,7 +85,6 @@ const WarenkorbOrder = () => {
                         width: "100%",
                         border: "2px solid rgb(243, 123, 58)",
                         boxShadow: "0 0 0 0px",
-                        marginRight: "6px",
                         justifyContent: "center",
                         paddingTop: "12px",
                         paddingBottom: "12px"
@@ -124,7 +123,7 @@ const WarenkorbOrder = () => {
                         style={{
                             width: "23px",
                             height: "23px",
-                            marginRight: "10px",
+                            marginRight: "15px",
                             filter: "invert(1)",
                             alignItems: "center"
                         }}

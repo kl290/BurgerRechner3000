@@ -38,25 +38,23 @@ function BestellItem(props) {
             <p>
                 <img src={`/${item.name.toLowerCase().replace(" ", "")}.png`}
                     alt={item.name}
-                    style={{ height: '150px', width: 'auto', justifyContent: "center" }} />
+                    style={{ height: '150px', width: '220px', justifyContent: "center" }} />
 
             </p>
 
             <p className="BurgerGeld">{item.price}€</p>
-
-            <p className="produktAuswählen">{item.name} &nbsp;
+            <p className="produktAuswählen" style={{fontWeight:"bold"}}>{item.name} &nbsp;</p>
+            <p className="minusplus"><button onClick={handleRemove} style={{ color: "rgb(223, 88, 10)", backgroundColor: "white", border: "1px solid rgb(223, 88, 10)", height: '30px', width: '30px', borderRadius: '4px', fontWeight:"900", fontSize: '22px'}}>-</button>
                 <input type="number"
                     onChange={bindAnzahlBestimmen}
                     value={anzahlBestimmen}
-                    style={{ width: "30px", height: "15px" }}
-
+                    style={{ width: "30px", height: "15px", textAlign: "right", border: "none", fontWeight:"bold"}}
                 />
 
 
-                <button onClick={handleAdd}>+</button>
-                <button onClick={handleRemove}>-</button>
+                <button onClick={handleAdd} style={{ color: "rgb(223, 88, 10)", backgroundColor: "white", border: "1px solid rgb(223, 88, 10)", height: '30px', width: '30px', borderRadius: '4px', fontWeight:"900", fontSize: '19px'}}>+</button></p>
 
-            </p>
+
 
         </div>
     )
