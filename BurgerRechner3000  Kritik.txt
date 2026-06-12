@@ -1,0 +1,15 @@
+BurgerRechner3000  Kritik:
+- Rolle unklar wenn für Mitarbeiter dann schnell einfach klar, wenn für Nutzer helfen leiten intuitiv ✅
+- Mehrseitig wenn auf Produkt klicken dann noch eins anzeigen oder extras : käse, doppel Beef usw.
+- plus / minus eingabefled zahl unklar ✅
+- alle Items stehen auf 1 auch unklar muss man jeden nehmen ✅
+- es fehlen die Meldungen bezüglich Status zum Beispiel: Bestellung erfolgreich das oder das wurde erfolgreiech / nicht erfolgreich hinzugefügt
+- man fügt was hinzu und nur zahl ändert sich ungewöhnlich weil man nicht sieht was passiert keine Meldung also intuitvität erhöhen ✅
+- id akutell nicht sinnvoll wenn man einmal auf der Checkout Seite ist wieder zurück geht ist die Bestellung quasi unberührbar in der Datenbank kommt man nie wieder ran weil jedesmal mal wenn zur "Bestellübersicht" wird eine neue erstellt also können manche Bestellungen nie mehr abgeschlossen werden
+
+DOKUMENTIEREN DOKUMENTIEREN DOKUMENIEREN
+bei Unschlüssigkeit Aufgabe beachrieben warum so gemacht umgesetzt worden 
+
+
+- Idee Burger anklickenn dann erst Preis, Anzahl, und zum Warenkorb hinzufügen
+

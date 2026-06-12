@@ -1,13 +1,11 @@
 import { useContext } from "react"
-import { WarenkorbContext } from "./AktuelleInhalte"
 import { useNavigate } from "react-router-dom"
 import ProduktBild from "../components/ProduktBild"
 import { GlobalContext } from "../App"
 import { Button } from '@mui/material'
 
 const WarenkorbOrder = () => {
-    const { warenkorb, add, remove } = useContext(WarenkorbContext)
-    const { bestellung, id, setId } = useContext(GlobalContext)
+    const { bestellung, id, warenkorb, setWarenkorb} = useContext(GlobalContext)
     const navigate = useNavigate();
 
     const WarenkorbArray = Object.entries(warenkorb).map(([name, anzahl]) => ({ name, anzahl }))
@@ -26,7 +24,8 @@ const WarenkorbOrder = () => {
             .then(data => {
                 console.log("Empfangsbestätigung: ", data.message)
             })
-        localStorage.removeItem("warenkorb")
+        localStorage.removeItem("id")
+        setWarenkorb({})
 
         navigate("/")
     }

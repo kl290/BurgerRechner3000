@@ -1,14 +1,9 @@
-import { useEffect, useContext, createContext } from 'react';
+import {  useContext } from 'react';
 import BestellItem from './BestellItem'
 import { GlobalContext } from '../App';
-import { useState } from 'react';
-
-
-export const WarenkorbContext = createContext()
 
 const AktuelleInhalte = ({ kategorie }) => {
-    const wk = useContext(WarenkorbContext);
-    const { produkte } = useContext(GlobalContext)
+    const { warenkorb, produkte } = useContext(GlobalContext)
 
     return (
         <div>
@@ -21,8 +16,8 @@ const AktuelleInhalte = ({ kategorie }) => {
                         <BestellItem
                             item={item}
                             key={item.id}
-                            add={wk.add}
-                            remove={wk.remove}
+                            add={warenkorb.add}
+                            remove={warenkorb.remove}
                         />
                     ))}
             </div>

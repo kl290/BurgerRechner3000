@@ -7,21 +7,6 @@ html {
     max-width: none;
 }
 
-.navigation {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    height: 11vh;
-    padding: 20px 80px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-    z-index: 23;
-}
-
-.navigation button {
-    font-size: 25px;
-}
-
 .auswahl-buttons {
     border: 0.5px solid rgb(160, 160, 160);
     display: flex;
@@ -46,12 +31,18 @@ html {
     border: 1px solid #e0e0e0;
     border-radius: 12px;
     margin-left: 20px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.einzelnesElement:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
 }
 
 
 .menuPunkt {
     margin-left: 35px;
-    margin-top: 35px;
+    margin-top: 85px;
     margin-right: 20px;
 
 
@@ -80,6 +71,7 @@ html {
     display: flex;
     flex-wrap: wrap;
     margin-top: 0px;
+    width: 60vw
 }
 
 .produktAuswählen {
@@ -88,18 +80,16 @@ html {
     font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
     font-size: 18px;
     align-items: center;
+    margin-bottom: 45px;
 
 }
 
 .menu-warenkorb {
-    margin-top: 40px;
-    display: grid;
+    display: flex;
     grid-template-columns: 0.5fr 3fr;
-    width: 96%;
-    box-shadow: 1px 1px 6px rgba(0, 0, 0, 0.3);
-    border-radius: 12px;
-    margin-left: 2vw;
-    margin-right: 2vw;
+   
+    
+    
 }
 
 
@@ -107,10 +97,7 @@ html {
     background-color: rgb(223, 223, 223);
     padding-top: 60px;
     padding-bottom: 30vw;
-    background-image: url("/Icon.BurgerRechner3000.png");
-     background-repeat: no-repeat;
-    background-position: center 59%;
-    background-size: contain;
+
 }
 
 
@@ -123,7 +110,7 @@ html {
     margin-top: 20px;
     margin-bottom: 30px;
     font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-    
+
 }
 
 
@@ -357,29 +344,31 @@ button {
     font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
     text-align: center;
     color: #f67d17;
-    font-weight: bold;
+    font-weight: 900;
 }
 
 .DeineAuswahl {
-    margin-left: 40px;
     margin-bottom: 10px;
-    font-size: 20px;
+    font-size: 33px;
     font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
     font-weight: bold;
+    text-align: center;
 }
 
-.line {
-    margin-left: 40px;
-    border-bottom: 2.5px solid rgb(223, 88, 10);
-    width: 60px;
-    margin-bottom: 40px;
-
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
 }
 
 .minusplus {
     display: flex;
     align-items: center;
     justify-content: center;
+    
+    border-radius: 10px;
+
+    
 }
 
 .menuPunkte.active {
@@ -393,4 +382,87 @@ button {
     width: 60%;
     max-width: 55px;
     margin: 0 auto 30px;
+}
+
+.detailCard {
+    position: relative;
+    margin: 50px auto;
+    max-width: 1000px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+    padding: 40px;
+}
+
+.closeButton {
+    position: absolute !important;
+    top: 15px;
+    right: 15px;
+    background: white;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.produktPage {
+    display: flex;
+    align-items: flex-start;
+    gap: 60px;
+}
+
+.produktBild img {
+    width: 420px;
+    border-radius: 16px;
+}
+
+.produktContent {
+    max-width: 500px;
+}
+
+.produktTitel {
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+.produktNaehrwerte {
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-size: 18px;
+    font-weight: bold;
+    color: #ff7a00;
+    margin-bottom: 20px;
+}
+
+.produktBeschreibung {
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-size: 18px;
+    line-height: 1.6;
+    color: #333;
+}
+
+.warenkorbb {
+    width: 30%;
+}
+
+.warenkorbbb {
+    text-align: center;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-size: 18px;
+}
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    min-width: 300px;
 }
